@@ -42,6 +42,23 @@
                                 :value="option.value" />
                         </el-select>
                     </div>
+                    <div
+                        v-if="eventItem.actionType === 'animationControl' && ensureAnimationControl(eventItem)"
+                        class="event-field-row">
+                        <span>目标对象 ID</span>
+                        <el-select
+                            v-model="eventItem.animationControl.targetObjectId"
+                            clearable
+                            filterable
+                            placeholder="留空使用当前对象"
+                            @change="$emit('apply-event-edit')">
+                            <el-option
+                                v-for="option in sceneObjectOptions"
+                                :key="option.value"
+                                :label="option.label"
+                                :value="option.value" />
+                        </el-select>
+                    </div>
                     <div v-if="eventItem.actionType === 'devicePopover'" class="event-field-row">
                         <span>弹窗类型</span>
                         <el-select
@@ -183,6 +200,10 @@ defineProps({
         type: Array,
         default: () => [],
     },
+    sceneObjectOptions: {
+        type: Array,
+        default: () => [],
+    },
 });
 
 defineEmits(["add-event", "apply-event-edit", "open-code-editor", "delete-event"]);
@@ -220,6 +241,16 @@ function ensureExplodeConfig(eventItem) {
     if (!eventItem.explodeConfig.offset || typeof eventItem.explodeConfig.offset !== "object") {
         eventItem.explodeConfig.offset = { x: 0, y: 0, z: 0 };
     }
+    return true;
+}
+
+function ensureAnimationControl(eventItem) {
+    if (!eventItem.animationControl || typeof eventItem.animationControl !== "object") {
+        eventItem.animationControl = { targetObjectId: "" };
+    }
+    eventItem.animationControl.targetObjectId = String(
+        eventItem.animationControl.targetObjectId || "",
+    ).trim();
     return true;
 }
 </script>

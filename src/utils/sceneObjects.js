@@ -1,3 +1,10 @@
+import {
+    defaultAnimationSettings,
+    normalizeAnimationSettings,
+    normalizeBuiltInAnimations,
+    normalizeCustomAnimations,
+} from "het3d";
+
 export const primitiveResources = [
     { id: "primitive_box", name: "立方体", type: "box", icon: "Cube" },
     { id: "primitive_sphere", name: "球体", type: "sphere", icon: "CirclePlus" },
@@ -554,7 +561,8 @@ export function createSceneObject(type, options = {}) {
         source,
         dataBindings: normalizeDataBindings(options.dataBindings, options.dataIds),
         events: Array.isArray(options.events) ? options.events : [],
-        animations: Array.isArray(options.animations) ? options.animations : [],
+        animations: normalizeCustomAnimations(options.animations),
+        builtInAnimations: normalizeBuiltInAnimations(options.builtInAnimations),
         metadata: options.metadata || null,
         visible: options.visible ?? true,
         locked: options.locked ?? false,
@@ -582,6 +590,7 @@ export function createDefaultScene(projectId, sceneId = createId("scene")) {
         camera: defaultCamera(),
         canvas: defaultCanvas(),
         lights: defaultLights(),
+        animationSettings: defaultAnimationSettings(),
         httpsConfig: defaultHttpsConfig(),
         editorState: {
             selectedIds: [],
@@ -601,6 +610,7 @@ export function normalizeScene(scene) {
     next.camera.target = next.camera.target || defaultCamera().target;
     next.canvas = { ...defaultCanvas(), ...(next.canvas || {}) };
     next.lights = normalizeLights(next.lights);
+    next.animationSettings = normalizeAnimationSettings(next.animationSettings);
     next.httpsConfig = { ...defaultHttpsConfig(), ...(next.httpsConfig || {}) };
     next.httpsConfig.useMockData = Boolean(next.httpsConfig.useMockData);
     next.httpsConfig.method = ["GET", "POST"].includes(
@@ -677,7 +687,8 @@ function normalizeModelNode(model) {
         },
         dataBindings: normalizeDataBindings(model.dataBindings, model.dataIds),
         events: Array.isArray(model.events) ? model.events : [],
-        animations: Array.isArray(model.animations) ? model.animations : [],
+        animations: normalizeCustomAnimations(model.animations),
+        builtInAnimations: normalizeBuiltInAnimations(model.builtInAnimations),
         metadata: model.metadata || null,
         visible: model.visible ?? true,
         locked: model.locked ?? false,

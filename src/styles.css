@@ -828,6 +828,20 @@ button {
   white-space: nowrap;
 }
 
+.animation-name-block {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.animation-name-block small {
+  overflow: hidden;
+  color: #7a8699;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .animation-duration {
   color: #7a8699;
   font-size: 12px;
@@ -846,7 +860,6 @@ button {
 }
 
 .built-in-animation-section {
-  margin-top: 340px;
   padding-top: 14px;
   border-top: 1px solid #dce3ec;
 }
@@ -870,12 +883,52 @@ button {
   width: 100%;
 }
 
+.animation-settings-dialog {
+  display: flex;
+  max-height: 92vh;
+  flex-direction: column;
+  margin-bottom: 4vh;
+}
+
+.animation-settings-dialog .el-dialog__header,
+.animation-settings-dialog .el-dialog__footer {
+  flex: 0 0 auto;
+}
+
+.animation-settings-dialog .el-dialog__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.animation-settings-overlay,
+.animation-settings-overlay .el-overlay-dialog {
+  overflow: hidden;
+}
+
+.animation-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
 .animation-segment-list {
   display: grid;
+  flex: 1 1 auto;
   gap: 12px;
+  min-height: 0;
   max-height: 360px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 4px;
+}
+
+.animation-dialog-form,
+.animation-dialog-summary {
+  flex: 0 0 auto;
 }
 
 .animation-segment-card {
@@ -897,6 +950,10 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.animation-time-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .animation-time-grid label {
@@ -931,6 +988,39 @@ button {
 .animation-property-row .el-select,
 .animation-property-row .el-input-number {
   width: 100%;
+}
+
+.animation-property-head-wide,
+.animation-property-row-wide {
+  grid-template-columns: minmax(130px, 1.2fr) minmax(100px, 1fr) minmax(100px, 1fr) 72px 68px;
+}
+
+.animation-current-actions,
+.animation-property-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animation-current-actions .el-button + .el-button,
+.animation-property-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+@media (max-width: 760px) {
+  .animation-form-grid,
+  .animation-time-grid-three {
+    grid-template-columns: 1fr;
+  }
+
+  .animation-property-table {
+    overflow-x: auto;
+  }
+
+  .animation-property-head-wide,
+  .animation-property-row-wide {
+    min-width: 650px;
+  }
 }
 
 .add-animation-property {

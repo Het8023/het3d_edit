@@ -111,6 +111,11 @@ export const defaultSceneData = {
             },
         },
     },
+    animationSettings: {
+        enabled: true,
+        globalSpeed: 1,
+        pauseWhenHidden: true,
+    },
     httpsConfig: {
         enabled: false,
         method: "GET",

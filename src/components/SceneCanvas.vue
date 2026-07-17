@@ -18,6 +18,10 @@
         @scene-change="forwardSceneChange"
         @thumbnail-ready="forwardThumbnailReady"
         @device-popover="forwardDevicePopover"
+        @animation-catalog-ready="forwardAnimationCatalogReady"
+        @animation-state-change="forwardAnimationStateChange"
+        @animation-finish="forwardAnimationFinish"
+        @animation-error="forwardAnimationError"
         @message="forwardMessage" />
 </template>
 
@@ -59,6 +63,10 @@ const emit = defineEmits([
     "scene-change",
     "thumbnail-ready",
     "device-popover",
+    "animation-catalog-ready",
+    "animation-state-change",
+    "animation-finish",
+    "animation-error",
     "message",
 ]);
 
@@ -102,6 +110,22 @@ function forwardDevicePopover(payload) {
     emit("device-popover", payload);
 }
 
+function forwardAnimationCatalogReady(payload) {
+    emit("animation-catalog-ready", payload);
+}
+
+function forwardAnimationStateChange(payload) {
+    emit("animation-state-change", payload);
+}
+
+function forwardAnimationFinish(payload) {
+    emit("animation-finish", payload);
+}
+
+function forwardAnimationError(payload) {
+    emit("animation-error", payload);
+}
+
 function forwardMessage(payload) {
     emit("message", payload);
 }
@@ -121,6 +145,17 @@ defineExpose({
     setValue: (...args) => callHet3d("setValue", ...args),
     showDevicePopover: (...args) => callHet3d("showDevicePopover", ...args),
     explodeModel: (...args) => callHet3d("explodeModel", ...args),
+    getAnimationCatalog: (...args) => callHet3d("getAnimationCatalog", ...args),
+    playObjectAnimations: (...args) => callHet3d("playObjectAnimations", ...args),
+    playAnimation: (...args) => callHet3d("playAnimation", ...args),
+    pauseAnimation: (...args) => callHet3d("pauseAnimation", ...args),
+    resumeAnimation: (...args) => callHet3d("resumeAnimation", ...args),
+    stopAnimation: (...args) => callHet3d("stopAnimation", ...args),
+    restartAnimation: (...args) => callHet3d("restartAnimation", ...args),
+    seekAnimation: (...args) => callHet3d("seekAnimation", ...args),
+    getAnimationState: (...args) => callHet3d("getAnimationState", ...args),
+    stopAllAnimations: (...args) => callHet3d("stopAllAnimations", ...args),
+    applyAnimationSettings: (...args) => callHet3d("applyAnimationSettings", ...args),
     loadScene: (...args) => callHet3d("loadScene", ...args),
     reloadScene: (...args) => callHet3d("reloadScene", ...args),
     captureThumbnail: (...args) => callHet3d("captureThumbnail", ...args),

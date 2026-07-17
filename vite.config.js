@@ -3,8 +3,11 @@ import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
     plugins: [vue()],
+    resolve: {
+        dedupe: ["vue"],
+    },
     optimizeDeps: {
-        exclude: ["monaco-editor"],
+        exclude: ["het3d", "monaco-editor"],
     },
     server: {
         host: "127.0.0.1",

@@ -4,7 +4,10 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "build:het3d": "npm --prefix ../het3d run build",
+        "predev": "npm run build:het3d",
         "dev": "vite --host",
+        "prebuild": "npm run build:het3d",
         "build": "vite build",
         "preview": "vite preview --host"
     },
@@ -15,7 +18,7 @@
         "axios": "^1.18.1",
         "dexie": "^4.0.11",
         "element-plus": "^2.9.7",
-        "het3d": "^0.2.3",
+        "het3d": "file:../het3d",
         "monaco-editor": "^0.55.1",
         "vue": "^3.5.17",
         "vue-router": "^4.5.1"

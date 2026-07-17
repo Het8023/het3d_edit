@@ -51,6 +51,48 @@
         </div>
 
         <div class="setting-section-title">
+            <strong>动画设置</strong>
+            <span>场景播放策略</span>
+        </div>
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong>启用场景动画</strong>
+                <span>关闭后停止全部动画</span>
+            </div>
+            <div class="setting-control">
+                <el-switch
+                    v-model="sceneData.animationSettings.enabled"
+                    @change="$emit('apply-animation-settings')" />
+            </div>
+        </div>
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong>全局速率</strong>
+                <span>与单个动画速率相乘</span>
+            </div>
+            <div class="setting-control">
+                <el-input-number
+                    v-model="sceneData.animationSettings.globalSpeed"
+                    :min="0.1"
+                    :max="4"
+                    :step="0.1"
+                    controls-position="right"
+                    @change="$emit('apply-animation-settings')" />
+            </div>
+        </div>
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong>页面不可见时暂停</strong>
+                <span>返回页面后继续播放</span>
+            </div>
+            <div class="setting-control">
+                <el-switch
+                    v-model="sceneData.animationSettings.pauseWhenHidden"
+                    @change="$emit('apply-animation-settings')" />
+            </div>
+        </div>
+
+        <div class="setting-section-title">
             <strong>灯光设置</strong>
             <span>当前默认光照</span>
         </div>
@@ -151,6 +193,7 @@ defineEmits([
     "apply-scene-settings",
     "apply-light-settings",
     "apply-camera-settings",
+    "apply-animation-settings",
     "reset-camera",
 ]);
 </script>
